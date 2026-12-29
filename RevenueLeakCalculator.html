@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed-to-Lead Responder | Fast replies to website estimate requests</title>
+  <meta name="claude:search" content="A landing page for an email reply service for trade contractors, with a revenue leak calculator. Visitors adjust their numbers and compare business hours with after hours in a stacked bar chart inside one light card. Dark layout with orange accents." />
+  <meta name="description" content="Email replies to website estimate requests for fence, deck, painting and landscaping contractors." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .value-pill {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    select {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-box.highlight {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-box.highlight .stat-number {
+      color: #f87171;
+    }
+
+    .annual-banner {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .annual-banner span {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .annual-banner strong {
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+
+    .cta-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .cta-card h2 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .cta-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .cta-note {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { padding: 0 16px 48px; }
+    section { margin-top: 56px; scroll-margin-top: 16px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 23px; line-height: 1.25; margin-bottom: 14px; }
+    h3 { font-size: 16px; margin-bottom: 4px; }
+    .hero { text-align: center; padding-top: 48px; }
+    .hero .subtitle { font-size: 17px; margin-bottom: 22px; }
+    .card p, .card li { color: #cbd5e1; font-size: 15px; }
+    .card ul, .card ol { padding-left: 20px; }
+    .card li { margin-bottom: 8px; }
+    .item { margin-bottom: 18px; }
+    .item:last-child { margin-bottom: 0; }
+    .sample { border-left: 3px solid var(--accent); }
+    .sample p { margin-bottom: 10px; }
+    .tag { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+    a:not(.cta-btn) { color: var(--accent); }
+
+    .calc { background: #f8f9fb; color: #111827; border-radius: 16px; overflow: hidden; }
+    .calc-row { padding: 18px 20px; border-bottom: 1px solid #e3e6ec; }
+    .calc-title { font-size: 13px; color: #4b5563; }
+    .calc-total { font-size: 28px; font-weight: 800; }
+    .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; }
+    .calc-name { display: block; font-size: 13px; font-weight: 400; color: #374151; margin-bottom: 8px; }
+    .step { display: flex; align-items: center; justify-content: space-between; background: #e8ebf1; border-radius: 8px; }
+    .step button { border: 0; background: none; width: 44px; height: 40px; font-size: 20px; color: #111827; cursor: pointer; }
+    .step output { font-size: 14px; font-weight: 600; }
+    .slide { display: flex; align-items: center; gap: 10px; height: 40px; }
+    .slide input[type="range"] { flex: 1; min-width: 0; accent-color: #1d4ed8; }
+    .slide output { font-size: 14px; font-weight: 600; min-width: 68px; text-align: right; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-bottom: 18px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+    .booked { background: #3b72f0; }
+    .leak { background: #d9530f; }
+    .plot { display: flex; gap: 8px; }
+    .axis, .area { position: relative; height: 240px; }
+    .axis { width: 46px; font-size: 11px; color: #6b7280; }
+    .axis span { position: absolute; right: 0; transform: translateY(50%); }
+    .area { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+    .grid { position: absolute; left: 0; right: 0; border-top: 1px dashed #e3e6ec; }
+    .bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border: 0; background: none; cursor: pointer; }
+    .bar:hover, .bar:focus-visible { background: rgba(17, 24, 39, 0.04); }
+    .seg { display: block; width: 60%; max-width: 130px; transition: height 0.2s ease; }
+    .seg.leak { border-radius: 4px 4px 0 0; margin-bottom: 1px; }
+    .names { display: grid; grid-template-columns: 1fr 1fr; margin-left: 54px; text-align: center; font-size: 12px; color: #4b5563; padding-top: 6px; }
+    .detail { font-size: 13px; text-align: center; margin-top: 12px; min-height: 40px; }
+    .note { font-size: 12px; color: #6b7280; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">For fence, deck, painting and landscaping contractors</div>
+      <h1>Reply to customer estimate requests in minutes—with confidence.</h1>
+      <p class="subtitle">Turns homeowner inquiries into booked on-site estimates in minutes, while keeping unusual bids, complaints, and spam out of your auto-replies.</p>
+      <a class="cta-btn" href="#calculator">See what slow replies may cost you</a>
+    </header>
+
+    <section id="calculator">
+      <h2>Run your own numbers</h2>
+      <div class="calc">
+        <div class="calc-row">
+          <div class="calc-title">Estimated monthly missed-lead revenue leak</div>
+          <div class="calc-total" id="total"></div>
+        </div>
+        <div class="calc-row calc-inputs">
+          <div>
+            <span class="calc-name">Monthly requests</span>
+            <div class="step">
+              <button type="button" data-key="requests" data-dir="-1" aria-label="Decrease monthly requests">&minus;</button>
+              <output id="requestsVal"></output>
+              <button type="button" data-key="requests" data-dir="1" aria-label="Increase monthly requests">+</button>
+            </div>
+          </div>
+          <div>
+            <span class="calc-name">Average job value</span>
+            <div class="step">
+              <button type="button" data-key="job" data-dir="-1" aria-label="Decrease average job value">&minus;</button>
+              <output id="jobVal"></output>
+              <button type="button" data-key="job" data-dir="1" aria-label="Increase average job value">+</button>
+            </div>
+          </div>
+          <div>
+            <label class="calc-name" for="reply">Average reply time</label>
+            <div class="slide"><input type="range" id="reply" min="0" max="12" step="1" value="4" /><output id="replyVal"></output></div>
+          </div>
+        </div>
+        <div style="padding: 18px 20px">
+          <div class="legend">
+            <span><i class="booked"></i>Booked revenue <strong id="bookedAll"></strong></span>
+            <span><i class="leak"></i>Missed revenue (<span id="jobs"></span> jobs) <strong id="leakAll"></strong></span>
+          </div>
+          <div class="plot">
+            <div class="axis" id="axis"></div>
+            <div class="area" id="area">
+              <button type="button" class="bar" id="day" aria-label="Business hours details"><span class="seg leak"></span><span class="seg booked"></span></button>
+              <button type="button" class="bar" id="night" aria-label="After hours details"><span class="seg leak"></span><span class="seg booked"></span></button>
+            </div>
+          </div>
+          <div class="names"><span>Business hours</span><span>After hours</span></div>
+          <div class="detail" id="detail" aria-live="polite"></div>
+          <p class="note">Illustrative estimate using our own assumptions, not industry benchmarks: 38.00% of requests arrive after hours, 35.00% close rate, and 3.00% to 32.00% of requests lost as reply time goes from 5 minutes to next day. Actual results vary by trade and market.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="card">
+        <ol>
+          <li>A homeowner fills out the estimate form on your website.</li>
+          <li>A short plain-text reply is written using the details of their project.</li>
+          <li>It includes your booking link and is signed with your name. You get a copy.</li>
+          <li>They pick a time for a free on-site estimate visit.</li>
+        </ol>
+      </div>
+      <div class="card sample">
+        <div class="tag">Example reply</div>
+        <p>Hi Dana, thanks for reaching out about replacing the cedar fence along your backyard. You can pick a time for a free on-site estimate visit here: [your booking link]</p>
+        <p>Luis</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Not every message gets the same answer</h2>
+      <div class="card">
+        <div class="item"><h3>"How much?"</h3><p>No price goes out by email. The homeowner is asked to book an estimate visit.</p></div>
+        <div class="item"><h3>Repairs or unclear jobs</h3><p>The reply explains you need to see it in person and shares your booking link.</p></div>
+        <div class="item"><h3>HOA, commercial or out-of-area</h3><p>It waits in your inbox with a draft. You hit Reply, paste and send.</p></div>
+        <div class="item"><h3>Complaints and warranty issues</h3><p>You get an alert. Nothing is sent to the customer automatically.</p></div>
+        <div class="item"><h3>Spam and sales pitches</h3><p>Flagged and summarized so you can dismiss them quickly.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>You stay in control</h2>
+      <div class="card">
+        <ul>
+          <li>It starts in Calibration Mode. Every draft comes to you until you approve automatic replies.</li>
+          <li>Drafts are checked before sending. Anything with a price, a promise or a missing booking link is held for you.</li>
+          <li>It does not give start dates, timelines or crew availability.</li>
+          <li>It works with your current website form, business email and booking link.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pilot">
+  <div class="cta-card">
+    <h2>Try it on your own website form</h2>
+    <p>A scoped 14-day pilot. The first 7 days run in Calibration Mode. Pricing is a one-time setup fee plus a monthly fee, so ask for the current numbers.</p>
+    <div class="cta-actions">
+      <a class="cta-btn" href="https://www.facebook.com/lglandichoautomation/" target="_blank" rel="noopener noreferrer">Message on Facebook</a>
+      <a class="cta-btn cta-btn-secondary" href="https://www.linkedin.com/in/luis-landicho-autoreplies/" target="_blank" rel="noopener noreferrer">Message on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+    <footer>Speed-to-Lead Responder</footer>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const usd = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+    const short = (n) => n >= 1000 ? `$${+(n / 1000).toFixed(1)}k` : `$${Math.round(n)}`;
+
+    // Assumptions, not benchmarks; must match the note under the chart
+    const CLOSE_RATE = 0.35;
+    const AFTER_SHARE = 0.38;
+    const MINUTES = [5, 10, 15, 30, 45, 60, 90, 120, 180, 240, 360, 720, 1440];
+    const LOSS = [[5, 0.03], [30, 0.07], [60, 0.12], [120, 0.17], [360, 0.22], [720, 0.27], [1440, 0.32]];
+
+    const state = { requests: 60, job: 4500 };
+    const LIMITS = { requests: { step: 5, min: 5, max: 500 }, job: { step: 250, min: 250, max: 50000 } };
+    let picked = "day";
+
+    // Straight line between the listed points so every slider stop moves the bars
+    function lossAt(min) {
+      const i = Math.max(1, LOSS.findIndex(([m]) => m >= min));
+      const [m0, l0] = LOSS[i - 1], [m1, l1] = LOSS[i];
+      return l0 + (l1 - l0) * (min - m0) / (m1 - m0);
+    }
+
+    function replyLabel(min) {
+      if (min >= 1440) return "Next day+";
+      return min < 90 ? `${min} min` : `${min / 60} hr`;
+    }
+
+    function calculate() {
+      const min = MINUTES[$("reply").value];
+      const loss = lossAt(min);
+      const periods = { day: state.requests * (1 - AFTER_SHARE), night: state.requests * AFTER_SHARE };
+      const data = {};
+      for (const [key, leads] of Object.entries(periods)) {
+        const all = leads * CLOSE_RATE * state.job;
+        data[key] = { leads, all, lost: all * loss, booked: all * (1 - loss) };
+      }
+      // Round the top of the axis up so the four gridlines are tidy numbers
+      const unit = Math.pow(10, Math.floor(Math.log10(data.day.all / 4)));
+      const tick = Math.ceil(data.day.all / 4 / unit) * unit;
+      const top = tick * 4;
+
+      const lost = data.day.lost + data.night.lost;
+      $("requestsVal").textContent = state.requests;
+      $("jobVal").textContent = usd(state.job);
+      $("replyVal").textContent = replyLabel(min);
+      $("total").textContent = usd(lost);
+      $("leakAll").textContent = usd(lost);
+      $("bookedAll").textContent = usd(data.day.booked + data.night.booked);
+      $("jobs").textContent = (state.requests * CLOSE_RATE * loss).toFixed(1);
+
+      $("axis").innerHTML = [0, 1, 2, 3, 4].map((i) => `<span style="bottom:${i * 25}%">${short(tick * i)}</span>`).join("");
+      for (const [key, d] of Object.entries(data)) {
+        const [leak, booked] = $(key).children;
+        leak.style.height = `${d.lost / top * 100}%`;
+        booked.style.height = `${d.booked / top * 100}%`;
+      }
+      const d = data[picked];
+      $("detail").innerHTML = `<strong>${picked === "day" ? "Business hours" : "After hours"} (${d.leads.toFixed(1)} leads/mo)</strong><br>Booked revenue ${usd(d.booked)} &middot; Missed leak ${usd(d.lost)}`;
+    }
+
+    [1, 2, 3, 4].forEach((i) => $("area").insertAdjacentHTML("afterbegin", `<span class="grid" style="bottom:${i * 25}%"></span>`));
+    document.querySelectorAll(".step button").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.key, l = LIMITS[k];
+      state[k] = Math.min(l.max, Math.max(l.min, state[k] + l.step * Number(b.dataset.dir)));
+      calculate();
+    }));
+    ["day", "night"].forEach((k) => ["click", "mouseenter", "focus"].forEach((e) =>
+      $(k).addEventListener(e, () => { picked = k; calculate(); })
+    ));
+    $("reply").addEventListener("input", calculate);
+    calculate();
+  </script>
+</body>
+</html>
